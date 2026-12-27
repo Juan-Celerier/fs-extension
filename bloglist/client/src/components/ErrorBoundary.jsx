@@ -18,8 +18,8 @@ class ErrorBoundary extends Component {
     if (this.state.hasError) {
       return (
         <div>
-          <h2>Something went wrong.</h2>
-          <p>An unexpected error occurred. Please try refreshing the page.</p>
+          <h2>Something went wrong</h2>
+          <p>An unexpected error occurred. Please try again later.</p>
         </div>
       )
     }
