@@ -1,16 +1,29 @@
-import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useNavigate } from 'react-router-dom'
+import { useField } from '../hooks'
+import { useAnecdotes } from '../hooks'
 
-const CreateNew = ({ addAnecdote }) => {
-  const [content, setContent] = useState("")
-  const [author, setAuthor] = useState("")
-  const [info, setInfo] = useState("")
+const CreateNew = () => {
+  const [contentProps, contentActions] = useField('text')
+  const [authorProps, authorActions] = useField('text')
+  const [infoProps, infoActions] = useField('text')
+  const { addAnecdote } = useAnecdotes()
   const navigate = useNavigate()
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    addAnecdote({ content, author, info, votes: 0 })
-    navigate("/")
+    await addAnecdote({
+      content: contentProps.value,
+      author: authorProps.value,
+      info: infoProps.value,
+      votes: 0
+    })
+    navigate('/')
+  }
+
+  const handleReset = () => {
+    contentActions.reset()
+    authorActions.reset()
+    infoActions.reset()
   }
 
   return (
@@ -19,29 +32,18 @@ const CreateNew = ({ addAnecdote }) => {
       <form onSubmit={handleSubmit}>
         <div>
           content
-          <input
-            name="content"
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-          />
+          <input {...contentProps} />
         </div>
         <div>
           author
-          <input
-            name="author"
-            value={author}
-            onChange={(e) => setAuthor(e.target.value)}
-          />
+          <input {...authorProps} />
         </div>
         <div>
           url for more info
-          <input
-            name="info"
-            value={info}
-            onChange={(e) => setInfo(e.target.value)}
-          />
+          <input {...infoProps} />
         </div>
-        <button>create</button>
+        <button type="submit">create</button>
+        <button type="button" onClick={handleReset}>reset</button>
       </form>
     </div>
   )
