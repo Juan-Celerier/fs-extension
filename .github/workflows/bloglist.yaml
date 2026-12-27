@@ -1,7 +1,5 @@
 name: bloglist tests
 
-name: bloglist tests
-
 on:
   push:
     branches: [main]
