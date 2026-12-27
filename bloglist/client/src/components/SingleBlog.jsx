@@ -18,7 +18,8 @@ const SingleBlog = (props) => {
   const [comment, setComment] = useState('')
   const blogs = props.blogs || storeBlogs
   const blog = blogs.find((b) => b.id === id)
-  const effectiveUser = props.currentUser !== undefined ? props.currentUser : currentUser
+  const effectiveUser =
+    props.currentUser !== undefined ? props.currentUser : currentUser
 
   if (!blog) {
     return <NotFound />
@@ -34,7 +35,9 @@ const SingleBlog = (props) => {
 
   const handleDelete = () => {
     if (window.confirm(`Remove blog "${blog.title}" by ${blog.author}?`)) {
-      const deletion = props.deleteBlog ? props.deleteBlog(blog) : removeBlog(blog)
+      const deletion = props.deleteBlog
+        ? props.deleteBlog(blog)
+        : removeBlog(blog)
       Promise.resolve(deletion).then(() => {
         showNotification(`blog "${blog.title}" removed`)
         navigate('/')
@@ -66,16 +69,27 @@ const SingleBlog = (props) => {
       </div>
       <div>
         likes {blog.likes}
-        {effectiveUser && <StyledButton onClick={handleLike}>like</StyledButton>}
+        {effectiveUser && (
+          <StyledButton onClick={handleLike}>like</StyledButton>
+        )}
       </div>
       <div>added by {blog.user ? blog.user.name : ''}</div>
       {showDeleteButton && (
         <StyledButton onClick={handleDelete}>remove</StyledButton>
       )}
       <h3>comments</h3>
-      <ul>{(blog.comments || []).map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul>
+      <ul>
+        {(blog.comments || []).map((item, index) => (
+          <li key={`${item}-${index}`}>{item}</li>
+        ))}
+      </ul>
       <form onSubmit={submitComment}>
-        <CommentInput value={comment} onChange={({ target }) => setComment(target.value)} />
+        <CommentInput
+          value={comment}
+          onChange={({ target }) => setComment(target.value)}
+          placeholder="write a comment..."
+          aria-label="comment"
+        />
         <StyledButton type="submit">add comment</StyledButton>
       </form>
     </BlogCard>
