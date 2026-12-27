@@ -73,7 +73,8 @@ const SingleBlog = (props) => {
           <StyledButton onClick={handleLike}>like</StyledButton>
         )}
       </div>
-      <div>added by {blog.user ? blog.user.name : ''}</div>
+      <div>added by {blog.user.name}</div>
+
       {showDeleteButton && (
         <StyledButton onClick={handleDelete}>remove</StyledButton>
       )}
